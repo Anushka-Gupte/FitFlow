@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fitflow"
+version = "0.1.0"
+description = "Multi-agent fitness coaching system delivered through a Telegram bot."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-telegram-bot>=21",
+    "sqlalchemy[asyncio]>=2.0",
+    "alembic",
+    "psycopg[binary]",
+    "pydantic>=2.0",
+    "pydantic-settings",
+    "langgraph",
+    "groq",
+    "apscheduler",
+    "tzdata",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-timeout",
+    "ruff",
+    "httpx",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+timeout = 180
+markers = [
+    "slow: marks slow end-to-end simulation tests (deselected by default; run with -m slow)",
+]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
